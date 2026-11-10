@@ -19,6 +19,53 @@
         gtag('config', 'G-HR055WX2EV');
     </script>
 
+    <!-- TikTok Pixel Code Start -->
+    <script>
+        ! function(w, d, t) {
+            w.TiktokAnalyticsObject = t;
+            var ttq = w[t] = w[t] || [];
+            ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias",
+                "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"
+            ], ttq.setAndDefer = function(t, e) {
+                t[e] = function() {
+                    t.push([e].concat(Array.prototype.slice.call(arguments, 0)))
+                }
+            };
+            for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+            ttq.instance = function(t) {
+                for (
+                    var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
+                return e
+            }, ttq.load = function(e, n) {
+                var r = "https://analytics.tiktok.com/i18n/pixel/events.js",
+                    o = n && n.partner;
+                ttq._i = ttq._i || {}, ttq._i[e] = [], ttq._i[e]._u = r, ttq._t = ttq._t || {}, ttq._t[e] = +new Date,
+                    ttq._o = ttq._o || {}, ttq._o[e] = n || {};
+                n = document.createElement("script");
+                n.type = "text/javascript", n.async = !0, n.src = r + "?sdkid=" + e + "&lib=" + t;
+                e = document.getElementsByTagName("script")[0];
+                e.parentNode.insertBefore(n, e)
+            };
+    <!-- TikTok Pixel Code Start -->
+    <script>
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+    var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+    ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+            ttq.load('DBPCAU3C77U67S5OV5TG');
+            ttq.page();
+        }(window, document, 'ttq');
+    </script>
+    <!-- TikTok Pixel Code End -->
+
+
+      ttq.load('DBPCAU3C77U67S5OV5TG');
+      ttq.page();
+    }(window, document, 'ttq');
+    </script>
+    <!-- TikTok Pixel Code End -->
+
 
     <!-- Primary SEO Meta Tags -->
     <title>
@@ -671,48 +718,7 @@
 </head>
 
 <body>
-    <!-- Preloader (Soap Bubbles & Squeegee) -->
-    {{-- <div id="preloader" class="preloader">
-        <div class="preloader-bubbles" aria-hidden="true">
-            <span class="p-bubble"></span>
-            <span class="p-bubble"></span>
-            <span class="p-bubble"></span>
-            <span class="p-bubble"></span>
-            <span class="p-bubble"></span>
-            <span class="p-bubble"></span>
-            <span class="p-bubble"></span>
-            <span class="p-bubble"></span>
-        </div>
-        <div class="preloader-inner">
-            <div class="preloader-card">
-                <div class="preloader-bubbles-center">
-                    <div class="preloader-logo-ring"></div>
 
-                    <div class="bubble-main preloader-logo-bubble">
-                        <span class="bubble-shine"></span>
-                        <img src="{{ asset('assets/frontend/images/favicon_master.png') }}"
-                            alt="{{ setting('site_name', 'سين ياء كلين') }}" class="preloader-logo-img" />
-                    </div>
-                    <div class="bubble-sat bubble-sat-1">
-                        <span class="bubble-shine"></span>
-                    </div>
-                    <div class="bubble-sat bubble-sat-2">
-                        <span class="bubble-shine"></span>
-                    </div>
-                    <div class="bubble-sat bubble-sat-3">
-                        <span class="bubble-shine"></span>
-                    </div>
-                    <i class="fa-solid fa-sparkles preloader-sparkle preloader-sparkle-1"></i>
-                    <i class="fa-solid fa-star preloader-sparkle preloader-sparkle-2"></i>
-                </div>
-                <h4 class="preloader-title">{{ setting('site_name', 'سين ياء كلين') }}</h4>
-                <p class="preloader-subtitle">بريق يدوم .. ونظافة تفوق التوقعات</p>
-                <div class="preloader-bar">
-                    <div class="preloader-progress"></div>
-                </div>
-            </div>
-        </div>
-    </div> --}}
     @php
         $phone = setting('top_bar_phone', '0531109831');
         $cleanPhone = preg_replace('/[^0-9+]/', '', $phone);

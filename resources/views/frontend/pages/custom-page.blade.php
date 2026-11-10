@@ -127,11 +127,12 @@
 
 @section('content')
     <!-- ==========================================================================
-           PAGE HEADER BANNER
-           ========================================================================== -->
+               PAGE HEADER BANNER
+               ========================================================================== -->
     <section class="page-header-banner py-5 text-center">
         <div class="container py-3">
-            <span class="badge bg-white text-brand-primary border border-brand rounded-pill px-3 py-2 fw-bold mb-3 shadow-sm">
+            <span
+                class="badge bg-white text-brand-primary border border-brand rounded-pill px-3 py-2 fw-bold mb-3 shadow-sm">
                 <i class="fa-solid fa-file-shield text-brand-secondary me-1"></i> وثائق ومعلومات رسمية
             </span>
             <h1 class="display-5 fw-heading text-brand-primary mb-2">{{ $page->title }}</h1>
@@ -171,8 +172,8 @@
     </section>
 
     <!-- ==========================================================================
-           MAIN CONTENT SECTION
-           ========================================================================== -->
+               MAIN CONTENT SECTION
+               ========================================================================== -->
     <section class="py-5 bg-brand-light">
         <div class="container py-3">
             <div class="row justify-content-center">
@@ -213,7 +214,8 @@
                             </a>
                             <a href="tel:{{ preg_replace('/[^0-9+]/', '', setting('top_bar_phone', '0531109831')) }}"
                                 class="btn btn-brand-primary px-4 py-2">
-                                <i class="fa-solid fa-phone me-1"></i> اتصال هاتفي مباشر ({{ setting('top_bar_phone', '0531109831') }})
+                                <i class="fa-solid fa-phone me-1"></i> اتصال هاتفي مباشر
+                                ({{ setting('top_bar_phone', '0531109831') }})
                             </a>
                         </div>
                     </div>

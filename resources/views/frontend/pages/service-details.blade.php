@@ -9,39 +9,40 @@
 @section('og_type', 'service')
 
 @section('schema_org')
-@php
-    $serviceSchema = [
-        '@context' => 'https://schema.org',
-        '@type' => 'Service',
-        'serviceType' => $service->title,
-        'name' => $service->title,
-        'description' => $service->seo_description,
-        'image' => $service->image_url,
-        'provider' => [
-            '@type' => 'HomeAndConstructionBusiness',
-            'name' => setting('site_name', 'سين ياء لخدمات النظافة والتعقيم'),
-            'telephone' => setting('top_bar_phone', '0531109831'),
-            'url' => url('/'),
-        ],
-        'areaServed' => [
-            '@type' => 'City',
-            'name' => 'جده',
-        ],
-    ];
-@endphp
-<script type="application/ld+json">
+    @php
+        $serviceSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Service',
+            'serviceType' => $service->title,
+            'name' => $service->title,
+            'description' => $service->seo_description,
+            'image' => $service->image_url,
+            'provider' => [
+                '@type' => 'HomeAndConstructionBusiness',
+                'name' => setting('site_name', 'سين ياء لخدمات النظافة والتعقيم'),
+                'telephone' => setting('top_bar_phone', '0531109831'),
+                'url' => url('/'),
+            ],
+            'areaServed' => [
+                '@type' => 'City',
+                'name' => 'جده',
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">
 {!! json_encode($serviceSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
 </script>
 @endsection
 
 @section('content')
     <!-- ==========================================================================
-               PAGE HEADER BANNER
-               ========================================================================== -->
+                   PAGE HEADER BANNER
+                   ========================================================================== -->
     <section class="page-header-banner py-5 text-center">
         <div class="container py-3">
-            @if($service->discount)
-                <span class="badge bg-white text-brand-primary border border-brand rounded-pill px-3 py-2 fw-bold mb-2 shadow-sm">
+            @if ($service->discount)
+                <span
+                    class="badge bg-white text-brand-primary border border-brand rounded-pill px-3 py-2 fw-bold mb-2 shadow-sm">
                     <i class="fa-solid fa-sparkles me-1 text-brand-secondary"></i> {{ $service->discount }}
                 </span>
             @endif
@@ -62,8 +63,8 @@
     </section>
 
     <!-- ==========================================================================
-               SERVICE DETAILS CONTENT & SIDEBAR
-               ========================================================================== -->
+                   SERVICE DETAILS CONTENT & SIDEBAR
+                   ========================================================================== -->
     <section class="py-5">
         <div class="container py-3">
             <div class="row g-4">
@@ -74,7 +75,7 @@
                     <div class="position-relative mb-4">
                         <img src="{{ $service->image_url }}" class="w-100 rounded-4 shadow-sm"
                             style="max-height: 440px; object-fit: cover;" alt="{{ $service->title }}">
-                        @if($service->discount)
+                        @if ($service->discount)
                             <span
                                 class="position-absolute top-0 start-0 m-3 badge bg-brand-accent fs-6 px-3 py-2 rounded-pill shadow">
                                 <i class="fa-solid fa-percent me-1"></i> {{ $service->discount }}
@@ -99,8 +100,10 @@
                                 target="_blank" class="btn btn-brand-whatsapp px-4">
                                 <i class="fa-brands fa-whatsapp me-1"></i> حجز عبر واتساب
                             </a>
-                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', setting('top_bar_phone', '0531109831')) }}" class="btn btn-brand-primary px-4">
-                                <i class="fa-solid fa-phone me-1"></i> اتصال مباشر الآن ({{ setting('top_bar_phone', '0531109831') }})
+                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', setting('top_bar_phone', '0531109831')) }}"
+                                class="btn btn-brand-primary px-4">
+                                <i class="fa-solid fa-phone me-1"></i> اتصال مباشر الآن
+                                ({{ setting('top_bar_phone', '0531109831') }})
                             </a>
                         </div>
                     </div>
@@ -141,8 +144,8 @@
 
                             <div class="mb-3">
                                 <label class="form-label small fw-bold">الخدمة المطلوبة</label>
-                                <input type="text" class="form-control rounded-3 bg-white"
-                                    value="{{ $service->title }}" readonly>
+                                <input type="text" class="form-control rounded-3 bg-white" value="{{ $service->title }}"
+                                    readonly>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label small fw-bold">الاسم الكريم <span
@@ -167,8 +170,7 @@
                                 <textarea name="notes" class="form-control rounded-3 bg-white" rows="2"
                                     placeholder="مساحة المكان أو تفاصيل إضافية"></textarea>
                             </div>
-                            <button type="submit" id="sidebarBookingSubmitBtn"
-                                class="btn btn-primary w-100 py-2 fw-bold">
+                            <button type="submit" id="sidebarBookingSubmitBtn" class="btn btn-primary w-100 py-2 fw-bold">
                                 <i class="fa-brands fa-whatsapp me-1"></i> إرسال الطلب وتأكيد الحجز
                             </button>
                         </form>
@@ -182,7 +184,8 @@
                         </div>
                         <h5 class="fw-bold text-white mb-2">هل تحتاج استشارة سريعة؟</h5>
                         <p class="text-white-50 small mb-3">فريق خدمة العملاء جاهز للإجابة على جميع استفساراتك 24/7</p>
-                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', setting('top_bar_phone', '0531109831')) }}" class="btn btn-brand-secondary w-100 mb-2">
+                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', setting('top_bar_phone', '0531109831')) }}"
+                            class="btn btn-brand-secondary w-100 mb-2">
                             <i class="fa-solid fa-phone me-1"></i> {{ setting('top_bar_phone', '0531109831') }}
                         </a>
                     </div>

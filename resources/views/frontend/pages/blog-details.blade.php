@@ -43,8 +43,8 @@
 
 @section('content')
     <!-- ==========================================================================
-           PAGE HEADER BANNER
-           ========================================================================== -->
+               PAGE HEADER BANNER
+               ========================================================================== -->
     <section class="page-header-banner py-5 text-center">
         <div class="container py-3">
             <span
@@ -67,8 +67,8 @@
     </section>
 
     <!-- ==========================================================================
-           ARTICLE CONTENT & SIDEBAR
-           ========================================================================== -->
+               ARTICLE CONTENT & SIDEBAR
+               ========================================================================== -->
     <section class="py-5">
         <div class="container py-3">
             <div class="row g-4">
@@ -258,7 +258,8 @@
                         </div>
                         <h5 class="fw-bold text-black mb-2">هل تحتاج استشارة سريعة؟</h5>
                         <p class="text-muted small mb-3">فريق خدمة العملاء جاهز للإجابة على جميع استفساراتك 24/7</p>
-                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', setting('top_bar_phone', '0531109831')) }}" class="btn btn-brand-secondary w-100 mb-2">
+                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', setting('top_bar_phone', '0531109831')) }}"
+                            class="btn btn-brand-secondary w-100 mb-2">
                             <i class="fa-solid fa-phone me-1"></i> {{ setting('top_bar_phone', '0531109831') }}
                         </a>
                     </div>
@@ -279,7 +280,7 @@
                     const submitBtn = document.getElementById('blogBookingSubmitBtn');
                     const originalText = submitBtn.innerHTML;
                     submitBtn.innerHTML =
-                    '<i class="fa-solid fa-spinner fa-spin me-1"></i> جاري الإرسال...';
+                        '<i class="fa-solid fa-spinner fa-spin me-1"></i> جاري الإرسال...';
                     submitBtn.disabled = true;
 
                     const formData = new FormData(blogForm);
