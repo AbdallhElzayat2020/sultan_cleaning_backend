@@ -21,14 +21,35 @@
 
     <!-- TikTok Pixel Code Start -->
     <script>
-    !function (w, d, t) {
-      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
-    var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
-    ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+        ! function(w, d, t) {
+            w.TiktokAnalyticsObject = t;
+            var ttq = w[t] = w[t] || [];
+            ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias",
+                "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"
+            ], ttq.setAndDefer = function(t, e) {
+                t[e] = function() {
+                    t.push([e].concat(Array.prototype.slice.call(arguments, 0)))
+                }
+            };
+            for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+            ttq.instance = function(t) {
+                for (
+                    var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
+                return e
+            }, ttq.load = function(e, n) {
+                var r = "https://analytics.tiktok.com/i18n/pixel/events.js",
+                    o = n && n.partner;
+                ttq._i = ttq._i || {}, ttq._i[e] = [], ttq._i[e]._u = r, ttq._t = ttq._t || {}, ttq._t[e] = +new Date,
+                    ttq._o = ttq._o || {}, ttq._o[e] = n || {};
+                n = document.createElement("script");
+                n.type = "text/javascript", n.async = !0, n.src = r + "?sdkid=" + e + "&lib=" + t;
+                e = document.getElementsByTagName("script")[0];
+                e.parentNode.insertBefore(n, e)
+            };
 
-      ttq.load('DBUL02BC77UB463C6FU0');
-      ttq.page();
-    }(window, document, 'ttq');
+            ttq.load('DBUL02BC77UB463C6FU0');
+            ttq.page();
+        }(window, document, 'ttq');
     </script>
     <!-- TikTok Pixel Code End -->
 
@@ -651,13 +672,22 @@
             transform: translateY(0) scale(1);
         }
 
-        .hero-img-box img {
+        .hero-img-box {
             border-radius: 28px;
             border: 5px solid #FFFFFF;
             box-shadow: 0 20px 45px rgba(23, 78, 107, 0.25);
-            height: 420px;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.15);
             width: 100%;
-            object-fit: cover;
+            aspect-ratio: 16 / 9;
+            min-height: 320px;
+        }
+
+        .hero-img-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
         }
 
         @media (max-width: 767.98px) {
@@ -676,8 +706,8 @@
                 height: 44px;
             }
 
-            .hero-img-box img {
-                height: 250px;
+            .hero-img-box {
+                min-height: 220px;
             }
         }
     </style>
@@ -825,19 +855,12 @@
                 <div class="col-lg-6" data-aos="fade-right" data-aos-delay="300" data-aos-duration="900">
                     <div class="position-relative">
                         <div class="hero-img-box position-relative">
-                            <img src="{{ asset('assets/frontend/images/hero_final_2_92.png') }}"
-                                alt="خدمات شركة سين ياء للنظافة الشاملة" class="img-fluid">
-                            <div class="position-absolute bottom-0 start-0 end-0 p-3"
-                                style="background: linear-gradient(to top, rgba(23,78,107,0.92), transparent); border-radius: 0 0 24px 24px;">
-                                <div class="text-white d-flex align-items-center justify-content-between">
-                                    <div>
-                                        <div class="fw-bold fs-6">طاقم عمل مدرب ومجهز</div>
-                                        <small class="text-white-50">التزام تام بالمواعيد ودقة في التنفيذ</small>
-                                    </div>
-                                    <span class="badge px-3 py-2 fs-6 rounded-pill"
-                                        style="background-color: var(--cta); color: #fff;">جودة مضمونة</span>
-                                </div>
-                            </div>
+                            <iframe id="heroYoutubeVideo"
+                                src="https://www.youtube.com/embed/RKX3ooDI-dE?autoplay=1&mute=1&loop=1&playlist=RKX3ooDI-dE&rel=0&modestbranding=1&playsinline=1&enablejsapi=1"
+                                title="فيديو خدمات شركة سين ياء"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy">
+                            </iframe>
                         </div>
 
                         <!-- Floating Stat Badge -->
@@ -1265,6 +1288,50 @@
                     behavior: 'smooth'
                 });
             });
+        }
+
+        // Browsers block autoplay with sound, so we unmute at first user interaction.
+        const heroYoutubeVideo = document.getElementById('heroYoutubeVideo');
+        if (heroYoutubeVideo) {
+            let hasUnmuted = false;
+
+            const sendYoutubeCommand = (command, args = []) => {
+                if (!heroYoutubeVideo.contentWindow) {
+                    return;
+                }
+
+                heroYoutubeVideo.contentWindow.postMessage(
+                    JSON.stringify({
+                        event: 'command',
+                        func: command,
+                        args: args
+                    }),
+                    '*'
+                );
+            };
+
+            const unmuteOnFirstInteraction = () => {
+                if (hasUnmuted) {
+                    return;
+                }
+
+                hasUnmuted = true;
+                sendYoutubeCommand('unMute');
+                sendYoutubeCommand('setVolume', [100]);
+                sendYoutubeCommand('playVideo');
+
+                window.removeEventListener('click', unmuteOnFirstInteraction);
+                window.removeEventListener('touchstart', unmuteOnFirstInteraction);
+                window.removeEventListener('keydown', unmuteOnFirstInteraction);
+            };
+
+            window.addEventListener('click', unmuteOnFirstInteraction, {
+                passive: true
+            });
+            window.addEventListener('touchstart', unmuteOnFirstInteraction, {
+                passive: true
+            });
+            window.addEventListener('keydown', unmuteOnFirstInteraction);
         }
     </script>
 </body>
