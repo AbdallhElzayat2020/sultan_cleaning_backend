@@ -681,13 +681,39 @@
             width: 100%;
             aspect-ratio: 16 / 9;
             min-height: 320px;
+            position: relative;
         }
 
-        .hero-img-box img {
+        .hero-img-box video {
+            /* Local mp4: zero YouTube elements — no channel name, no title bar,
+               no YouTube logo, no suggested videos. Fills the box exactly. */
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
+            border: 0;
             display: block;
+        }
+
+        /* Custom mute button over the video (the video has no controls of its own) */
+        .hero-mute-btn {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            z-index: 3;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(0, 0, 0, 0.55);
+            color: #fff;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
         }
 
         @media (max-width: 767.98px) {
@@ -855,9 +881,21 @@
                 <div class="col-lg-6" data-aos="fade-right" data-aos-delay="300" data-aos-duration="900">
                     <div class="position-relative">
                         <div class="hero-img-box position-relative">
-                            <img src="{{ asset('assets/frontend/images/hero_final.png') }}"
-                                alt="خدمات التنظيف والتعقيم من شركة سين ياء"
-                                loading="lazy">
+                            {{-- Local mp4 hero: autoplay muted + loop are native <video> attributes,
+                                 so it plays on load on desktop AND mobile — no YouTube player at all,
+                                 which means no channel name, no title bar and no YouTube logo.
+                                 Put the file at: public/assets/frontend/videos/seenyaa-hero-video.mp4 --}}
+                            <video id="heroVideo" autoplay muted loop playsinline preload="auto"
+                                poster="{{ asset('assets/frontend/images/hero_final.png') }}"
+                                title="فيديو خدمات شركة سين ياء">
+                                <source src="{{ asset('assets/frontend/images/seenyaa-hero-video.mp4') }}"
+                                    type="video/mp4">
+                            </video>
+                            {{-- Custom mute button (the video has no controls of its own) --}}
+                            <button type="button" id="heroMuteBtn" class="hero-mute-btn"
+                                aria-label="تشغيل / كتم الصوت">
+                                <i id="heroMuteIcon" class="fa-solid fa-volume-xmark"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -1255,6 +1293,8 @@
     <script src="{{ asset('assets/frontend/js/main.js') }}?v={{ filemtime(public_path('assets/frontend/js/main.js')) }}">
     </script>
 
+    {{-- Local hero video: native <video> autoplay (muted) + loop, no YouTube API.
+         Browsers only allow autoplay muted, so sound unmutes on first click/touch/key. --}}
     <script>
         // Scroll to top functionality
         const scrollBtn = document.getElementById('scrollTopBtn');
@@ -1271,6 +1311,65 @@
                     top: 0,
                     behavior: 'smooth'
                 });
+            });
+        }
+
+        // Hero video: <video autoplay muted loop playsinline> plays on load on
+        // desktop and mobile (local files autoplay far more reliably than YouTube
+        // embeds on phones, even with Low Power Mode off and opened in Chrome).
+        const heroVideo = document.getElementById('heroVideo');
+        let hasUnmuted = false;
+
+        const updateHeroMuteIcon = () => {
+            const icon = document.getElementById('heroMuteIcon');
+            if (!icon || !heroVideo) return;
+            icon.className = heroVideo.muted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+        };
+
+        if (heroVideo) {
+            heroVideo.muted = true;
+            // play() returns a promise; retry briefly in case the browser delays it
+            const tryPlay = () => heroVideo.play().catch(() => {});
+            tryPlay();
+            let playTries = 0;
+            const playRetry = setInterval(function() {
+                playTries++;
+                if (!heroVideo.paused || playTries > 6) {
+                    clearInterval(playRetry);
+                    return;
+                }
+                tryPlay();
+            }, 1500);
+
+            const unmuteOnFirstInteraction = () => {
+                if (hasUnmuted) return;
+                hasUnmuted = true;
+                heroVideo.muted = false;
+                heroVideo.volume = 1;
+                heroVideo.play().catch(() => {});
+                updateHeroMuteIcon();
+                window.removeEventListener('click', unmuteOnFirstInteraction);
+                window.removeEventListener('touchstart', unmuteOnFirstInteraction);
+                window.removeEventListener('keydown', unmuteOnFirstInteraction);
+            };
+
+            window.addEventListener('click', unmuteOnFirstInteraction, {
+                passive: true
+            });
+            window.addEventListener('touchstart', unmuteOnFirstInteraction, {
+                passive: true
+            });
+            window.addEventListener('keydown', unmuteOnFirstInteraction);
+
+            document.addEventListener('click', function(e) {
+                const btn = e.target.closest('#heroMuteBtn');
+                if (!btn) return;
+                e.stopPropagation();
+                hasUnmuted = true;
+                heroVideo.muted = !heroVideo.muted;
+                if (!heroVideo.muted) heroVideo.volume = 1;
+                heroVideo.play().catch(() => {});
+                updateHeroMuteIcon();
             });
         }
     </script>

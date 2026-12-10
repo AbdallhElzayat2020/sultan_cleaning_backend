@@ -84,13 +84,18 @@
                 <!-- Visual Side -->
                 <div class="col-lg-6" data-aos="fade-right" data-aos-delay="300" data-aos-duration="900">
                     <div class="hero-img-box position-relative">
-                        {{-- FIX: mute=0 breaks autoplay in every browser — must start mute=1, sound unmutes on first click/touch. loading="eager" kept so it loads immediately. --}}
-                        <iframe id="heroYoutubeVideo"
-                            src="https://www.youtube.com/embed/RKX3ooDI-dE?autoplay=1&mute=1&loop=1&playlist=RKX3ooDI-dE&rel=0&modestbranding=1&playsinline=1&enablejsapi=1"
-                            title="فيديو خدمات شركة سين ياء"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="eager">
-                        </iframe>
+                        {{-- Local mp4 hero: autoplay muted + loop are native <video> attributes,
+                             so it plays on load on desktop AND mobile — no YouTube player at all,
+                             which means no channel name, no title bar and no YouTube logo.
+                             Put the file at: public/assets/frontend/videos/seenyaa-hero-video.mp4 --}}
+                        <video id="heroVideo" autoplay muted loop playsinline preload="auto"
+                            poster="{{ asset('assets/frontend/images/hero_final.png') }}" title="فيديو خدمات شركة سين ياء">
+                            <source src="{{ asset('assets/frontend/images/seenyaa-hero-video.mp4') }}" type="video/mp4">
+                        </video>
+                        {{-- Custom mute button (the video has no controls of its own) --}}
+                        <button type="button" id="heroMuteBtn" class="hero-mute-btn" aria-label="تشغيل / كتم الصوت">
+                            <i id="heroMuteIcon" class="fa-solid fa-volume-xmark"></i>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -98,8 +103,8 @@
     </section>
 
     <!-- ==========================================================================
-                        SERVICES SECTION (MINIMALIST CLEAN CARDS IN BRAND COLORS)
-                        ========================================================================== -->
+                                SERVICES SECTION (MINIMALIST CLEAN CARDS IN BRAND COLORS)
+                                ========================================================================== -->
 
     @if (!empty($services) && count($services) > 0)
         <section class="services py-5" id="services">
@@ -155,8 +160,8 @@
 
 
     <!-- ==========================================================================
-                    FEATURES / WHY CHOOSE US
-                    ========================================================================== -->
+                            FEATURES / WHY CHOOSE US
+                            ========================================================================== -->
     <section class="py-5 why-us bg-white" id="features">
         <div class="container py-4">
             <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
@@ -197,8 +202,8 @@
 
 
     <!-- ==========================================================================
-                                        INTERACTIVE LIVING ROOM TOUR (HOTSPOTS SHOWCASE)
-                                        ========================================================================== -->
+                                                INTERACTIVE LIVING ROOM TOUR (HOTSPOTS SHOWCASE)
+                                                ========================================================================== -->
     <section class="py-5 interactive-tour-section position-relative overflow-hidden" id="interactive-tour">
         <div class="container py-4">
             <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
@@ -309,8 +314,8 @@
     </section>
 
     <!-- ==========================================================================
-                           INTERACTIVE TOUR SERVICE POPUP MODAL
-                           ========================================================================== -->
+                                   INTERACTIVE TOUR SERVICE POPUP MODAL
+                                   ========================================================================== -->
     <div class="modal fade" id="interactiveHotspotModal" tabindex="-1" aria-labelledby="interactiveModalTitle"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" style="max-width: 490px;">
@@ -372,8 +377,8 @@
     </div>
 
     <!-- ==========================================================================
-                    QUOTE & BOOKING REQUEST (BOOTSTRAP FORM)
-                    ========================================================================== -->
+                            QUOTE & BOOKING REQUEST (BOOTSTRAP FORM)
+                            ========================================================================== -->
     <section class="py-5 quote-section" id="quote">
         <div class="container py-4">
             <div class="row align-items-center g-5">
@@ -477,8 +482,8 @@
     </section>
 
     <!-- ==========================================================================
-                        REVIEWS (TESTIMONIALS)
-                        ========================================================================== -->
+                                REVIEWS (TESTIMONIALS)
+                                ========================================================================== -->
     <section class="py-5 bg-white reviews position-relative overflow-hidden" id="reviews">
         <div class="container py-4">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 text-center text-md-start"
@@ -575,8 +580,8 @@
     </section>
 
     <!-- ==========================================================================
-                                                                                                               FAQ SECTION (BOOTSTRAP ACCORDION)
-                                                                                                               ========================================================================== -->
+                                                                                                                       FAQ SECTION (BOOTSTRAP ACCORDION)
+                                                                                                                       ========================================================================== -->
     <section class="py-5 bg-brand-light faq" id="faq">
         <div class="container py-4">
             <div class="text-center mb-5" data-aos="fade-up">
@@ -629,8 +634,8 @@
     </section>
 
     <!-- ==========================================================================
-                                                                                                               BLOG & TIPS SECTION (المدونة وأحدث المقالات)
-                                                                                                               ========================================================================== -->
+                                                                                                                       BLOG & TIPS SECTION (المدونة وأحدث المقالات)
+                                                                                                                       ========================================================================== -->
     <section class="py-5 bg-white" id="blog">
         <div class="container py-4">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3"
@@ -766,7 +771,7 @@
             opacity: 1;
         }
 
-        /* Responsive YouTube Video in Hero Section */
+        /* Responsive Hero Video in Hero Section (local mp4) */
         .hero-img-box {
             position: relative;
             overflow: hidden;
@@ -775,13 +780,35 @@
             border-radius: 1.5rem;
         }
 
-        .hero-img-box iframe {
+        .hero-img-box video {
+            /* Local mp4: zero YouTube elements — no channel name, no title bar,
+                       no YouTube logo, no suggested videos. Fills the box exactly. */
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
+            object-fit: cover;
             border: 0;
+        }
+
+        /* Custom mute button over the video (the video has no controls of its own) */
+        .hero-mute-btn {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            z-index: 3;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(0, 0, 0, 0.55);
+            color: #fff;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
         }
 
         @media (max-width: 767.98px) {
@@ -794,62 +821,66 @@
 @endpush
 
 @push('scripts')
-    {{-- FIX: YouTube IFrame API — forces muted autoplay as soon as the player is ready, and loops on end --}}
-    <script src="https://www.youtube.com/iframe_api"></script>
+    {{-- Local hero video: native <video> autoplay (muted) + loop, no YouTube API.
+         Browsers only allow autoplay muted, so sound unmutes on first click/touch/key. --}}
     <script>
-        // Hero YouTube video: autoplay muted on load, loop forever, unmute on first user interaction.
-        // Browsers block autoplay WITH sound, so it must start muted (mute=1), then unmute on click/touch/key.
-        let heroPlayer;
+        // Hero video: <video autoplay muted loop playsinline> plays on load on
+        // desktop and mobile (local files autoplay far more reliably than YouTube
+        // embeds on phones, even with Low Power Mode off and opened in Chrome).
+        const heroVideo = document.getElementById('heroVideo');
         let hasUnmuted = false;
 
-        // YouTube calls this automatically once the IFrame API is ready
-        function onYouTubeIframeAPIReady() {
-            heroPlayer = new YT.Player('heroYoutubeVideo', {
-                events: {
-                    onReady: function (event) {
-                        event.target.mute();
-                        event.target.playVideo();
-                        // Fallback: if the browser delayed the first play, retry after 1s
-                        setTimeout(function () {
-                            if (heroPlayer && heroPlayer.getPlayerState &&
-                                heroPlayer.getPlayerState() !== YT.PlayerState.PLAYING) {
-                                heroPlayer.playVideo();
-                            }
-                        }, 1000);
-                    },
-                    // Loop guarantee: replay immediately when the video ends
-                    // (loop=1 + playlist= same video ID already loops, this is a backup)
-                    onStateChange: function (event) {
-                        if (event.data === YT.PlayerState.ENDED) {
-                            event.target.playVideo();
-                        }
-                    }
-                }
-            });
-        }
-
-        const unmuteHeroOnFirstInteraction = () => {
-            if (hasUnmuted || !heroPlayer || !heroPlayer.unMute) {
-                return;
-            }
-
-            hasUnmuted = true;
-            heroPlayer.unMute();
-            heroPlayer.setVolume(100);
-            heroPlayer.playVideo();
-
-            window.removeEventListener('click', unmuteHeroOnFirstInteraction);
-            window.removeEventListener('touchstart', unmuteHeroOnFirstInteraction);
-            window.removeEventListener('keydown', unmuteHeroOnFirstInteraction);
+        const updateHeroMuteIcon = () => {
+            const icon = document.getElementById('heroMuteIcon');
+            if (!icon || !heroVideo) return;
+            icon.className = heroVideo.muted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
         };
 
-        window.addEventListener('click', unmuteHeroOnFirstInteraction, {
-            passive: true
-        });
-        window.addEventListener('touchstart', unmuteHeroOnFirstInteraction, {
-            passive: true
-        });
-        window.addEventListener('keydown', unmuteHeroOnFirstInteraction);
+        if (heroVideo) {
+            heroVideo.muted = true;
+            const tryPlay = () => heroVideo.play().catch(() => {});
+            tryPlay();
+            let playTries = 0;
+            const playRetry = setInterval(function() {
+                playTries++;
+                if (!heroVideo.paused || playTries > 6) {
+                    clearInterval(playRetry);
+                    return;
+                }
+                tryPlay();
+            }, 1500);
+
+            const unmuteHeroOnFirstInteraction = () => {
+                if (hasUnmuted) return;
+                hasUnmuted = true;
+                heroVideo.muted = false;
+                heroVideo.volume = 1;
+                heroVideo.play().catch(() => {});
+                updateHeroMuteIcon();
+                window.removeEventListener('click', unmuteHeroOnFirstInteraction);
+                window.removeEventListener('touchstart', unmuteHeroOnFirstInteraction);
+                window.removeEventListener('keydown', unmuteHeroOnFirstInteraction);
+            };
+
+            window.addEventListener('click', unmuteHeroOnFirstInteraction, {
+                passive: true
+            });
+            window.addEventListener('touchstart', unmuteHeroOnFirstInteraction, {
+                passive: true
+            });
+            window.addEventListener('keydown', unmuteHeroOnFirstInteraction);
+
+            document.addEventListener('click', function(e) {
+                const btn = e.target.closest('#heroMuteBtn');
+                if (!btn) return;
+                e.stopPropagation();
+                hasUnmuted = true;
+                heroVideo.muted = !heroVideo.muted;
+                if (!heroVideo.muted) heroVideo.volume = 1;
+                heroVideo.play().catch(() => {});
+                updateHeroMuteIcon();
+            });
+        }
 
         document.addEventListener('DOMContentLoaded', function() {
             // Initialize Testimonials Swiper Slider
