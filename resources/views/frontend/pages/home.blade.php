@@ -84,8 +84,9 @@
                 <!-- Visual Side -->
                 <div class="col-lg-6" data-aos="fade-right" data-aos-delay="300" data-aos-duration="900">
                     <div class="hero-img-box position-relative">
+                        {{-- FIX: mute=0 breaks autoplay in every browser — must start mute=1, sound unmutes on first click/touch. loading="eager" kept so it loads immediately. --}}
                         <iframe id="heroYoutubeVideo"
-                            src="https://www.youtube.com/embed/RKX3ooDI-dE?autoplay=1&mute=0&loop=1&playlist=RKX3ooDI-dE&rel=0&modestbranding=1&playsinline=1&enablejsapi=1"
+                            src="https://www.youtube.com/embed/RKX3ooDI-dE?autoplay=1&mute=1&loop=1&playlist=RKX3ooDI-dE&rel=0&modestbranding=1&playsinline=1&enablejsapi=1"
                             title="فيديو خدمات شركة سين ياء"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="eager">
@@ -793,7 +794,63 @@
 @endpush
 
 @push('scripts')
+    {{-- FIX: YouTube IFrame API — forces muted autoplay as soon as the player is ready, and loops on end --}}
+    <script src="https://www.youtube.com/iframe_api"></script>
     <script>
+        // Hero YouTube video: autoplay muted on load, loop forever, unmute on first user interaction.
+        // Browsers block autoplay WITH sound, so it must start muted (mute=1), then unmute on click/touch/key.
+        let heroPlayer;
+        let hasUnmuted = false;
+
+        // YouTube calls this automatically once the IFrame API is ready
+        function onYouTubeIframeAPIReady() {
+            heroPlayer = new YT.Player('heroYoutubeVideo', {
+                events: {
+                    onReady: function (event) {
+                        event.target.mute();
+                        event.target.playVideo();
+                        // Fallback: if the browser delayed the first play, retry after 1s
+                        setTimeout(function () {
+                            if (heroPlayer && heroPlayer.getPlayerState &&
+                                heroPlayer.getPlayerState() !== YT.PlayerState.PLAYING) {
+                                heroPlayer.playVideo();
+                            }
+                        }, 1000);
+                    },
+                    // Loop guarantee: replay immediately when the video ends
+                    // (loop=1 + playlist= same video ID already loops, this is a backup)
+                    onStateChange: function (event) {
+                        if (event.data === YT.PlayerState.ENDED) {
+                            event.target.playVideo();
+                        }
+                    }
+                }
+            });
+        }
+
+        const unmuteHeroOnFirstInteraction = () => {
+            if (hasUnmuted || !heroPlayer || !heroPlayer.unMute) {
+                return;
+            }
+
+            hasUnmuted = true;
+            heroPlayer.unMute();
+            heroPlayer.setVolume(100);
+            heroPlayer.playVideo();
+
+            window.removeEventListener('click', unmuteHeroOnFirstInteraction);
+            window.removeEventListener('touchstart', unmuteHeroOnFirstInteraction);
+            window.removeEventListener('keydown', unmuteHeroOnFirstInteraction);
+        };
+
+        window.addEventListener('click', unmuteHeroOnFirstInteraction, {
+            passive: true
+        });
+        window.addEventListener('touchstart', unmuteHeroOnFirstInteraction, {
+            passive: true
+        });
+        window.addEventListener('keydown', unmuteHeroOnFirstInteraction);
+
         document.addEventListener('DOMContentLoaded', function() {
             // Initialize Testimonials Swiper Slider
             if (typeof Swiper !== 'undefined' && document.querySelector('.testimonials-slider')) {
