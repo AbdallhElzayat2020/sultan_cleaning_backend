@@ -683,10 +683,10 @@
             min-height: 320px;
         }
 
-        .hero-img-box iframe {
+        .hero-img-box img {
             width: 100%;
             height: 100%;
-            border: 0;
+            object-fit: cover;
             display: block;
         }
 
@@ -855,25 +855,9 @@
                 <div class="col-lg-6" data-aos="fade-right" data-aos-delay="300" data-aos-duration="900">
                     <div class="position-relative">
                         <div class="hero-img-box position-relative">
-                            <iframe id="heroYoutubeVideo"
-                                src="https://www.youtube.com/embed/RKX3ooDI-dE?autoplay=1&mute=1&loop=1&playlist=RKX3ooDI-dE&rel=0&modestbranding=1&playsinline=1&enablejsapi=1"
-                                title="فيديو خدمات شركة سين ياء"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy">
-                            </iframe>
-                        </div>
-
-                        <!-- Floating Stat Badge -->
-                        <div class="hero-badge hero-badge-1 bg-white p-3 rounded-4 shadow d-none d-sm-flex align-items-center gap-3 position-absolute top-0 start-0 translate-middle-y"
-                            style="border: 1px solid var(--border);" data-aos="zoom-in" data-aos-delay="500">
-                            <div class="badge-icon text-white rounded-circle p-2 d-flex align-items-center justify-content-center"
-                                style="width: 45px; height: 45px; background-color: var(--secondary);">
-                                <i class="fa-solid fa-star fs-5"></i>
-                            </div>
-                            <div>
-                                <div class="fw-bold fs-6" style="color: var(--primary);">+1,500 عميل راضٍ</div>
-                                <small class="text-muted">تقييم 4.9/5 نجوم</small>
-                            </div>
+                            <img src="{{ asset('assets/frontend/images/hero_final.png') }}"
+                                alt="خدمات التنظيف والتعقيم من شركة سين ياء"
+                                loading="lazy">
                         </div>
                     </div>
                 </div>
@@ -1288,50 +1272,6 @@
                     behavior: 'smooth'
                 });
             });
-        }
-
-        // Browsers block autoplay with sound, so we unmute at first user interaction.
-        const heroYoutubeVideo = document.getElementById('heroYoutubeVideo');
-        if (heroYoutubeVideo) {
-            let hasUnmuted = false;
-
-            const sendYoutubeCommand = (command, args = []) => {
-                if (!heroYoutubeVideo.contentWindow) {
-                    return;
-                }
-
-                heroYoutubeVideo.contentWindow.postMessage(
-                    JSON.stringify({
-                        event: 'command',
-                        func: command,
-                        args: args
-                    }),
-                    '*'
-                );
-            };
-
-            const unmuteOnFirstInteraction = () => {
-                if (hasUnmuted) {
-                    return;
-                }
-
-                hasUnmuted = true;
-                sendYoutubeCommand('unMute');
-                sendYoutubeCommand('setVolume', [100]);
-                sendYoutubeCommand('playVideo');
-
-                window.removeEventListener('click', unmuteOnFirstInteraction);
-                window.removeEventListener('touchstart', unmuteOnFirstInteraction);
-                window.removeEventListener('keydown', unmuteOnFirstInteraction);
-            };
-
-            window.addEventListener('click', unmuteOnFirstInteraction, {
-                passive: true
-            });
-            window.addEventListener('touchstart', unmuteOnFirstInteraction, {
-                passive: true
-            });
-            window.addEventListener('keydown', unmuteOnFirstInteraction);
         }
     </script>
 </body>

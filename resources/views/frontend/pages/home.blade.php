@@ -1,15 +1,37 @@
 @extends('frontend.layouts.master')
 
-@section('title', setting('seo_home_title', 'الرئيسية | ' . setting('site_name', 'سين ياء') . ' لخدمات النظافة والتعقيم
-    الشامل'))
-@section('meta_description', setting('seo_home_description', 'شركة ' . setting('site_name', 'سين ياء') . ' الرائدة في
+@section('title',
+    setting(
+    'seo_home_title',
+    'الرئيسية | ' .
+    setting('site_name', 'سين ياء') .
+    ' لخدمات النظافة والتعقيم
+    الشامل',
+    ))
+@section('meta_description',
+    setting(
+    'seo_home_description',
+    'شركة ' .
+    setting('site_name', 'سين ياء') .
+    ' الرائدة في
     خدمات النظافة والتعقيم الشامل بالمملكة. تنظيف منازل، فلل، شقق، كنب ومفروشات بالبخار، جلي رخام وخزانات بأحدث المعدات
-    وأفضل الأسعار.'))
-@section('meta_keywords', setting('seo_home_keywords', 'شركة تنظيف, تنظيف منازل, تنظيف فلل, غسيل كنب بالبخار, جلي رخام,
-    شركة تنظيف شقق, ' . setting('site_name', 'سين ياء')))
+    وأفضل الأسعار.',
+    ))
+@section('meta_keywords',
+    setting(
+    'seo_home_keywords',
+    'شركة تنظيف, تنظيف منازل, تنظيف فلل, غسيل كنب بالبخار, جلي رخام,
+    شركة تنظيف شقق, ' . setting('site_name', 'سين ياء'),
+    ))
 @section('og_title', setting('seo_home_title', setting('site_name', 'سين ياء') . ' لخدمات النظافة والتعقيم الشامل'))
-@section('og_description', setting('seo_home_description', 'أفضل خدمات التنظيف المتكاملة للفلل والمنازل والشركات بالبخار
-    وأحدث أجهزة التعقيم مع شركة ' . setting('site_name', 'سين ياء') . '.'))
+@section('og_description',
+    setting(
+    'seo_home_description',
+    'أفضل خدمات التنظيف المتكاملة للفلل والمنازل والشركات بالبخار
+    وأحدث أجهزة التعقيم مع شركة ' .
+    setting('site_name', 'سين ياء') .
+    '.',
+    ))
 @section('og_image', asset('assets/frontend/images/hero_final.png'))
 
 @section('content')
@@ -62,8 +84,12 @@
                 <!-- Visual Side -->
                 <div class="col-lg-6" data-aos="fade-right" data-aos-delay="300" data-aos-duration="900">
                     <div class="hero-img-box position-relative">
-                        <img src="{{ asset('assets/frontend/images/hero_final_2_92.png') }}"
-                            alt="خدمات تنظيف احترافية في شركة سين ياء" />
+                        <iframe id="heroYoutubeVideo"
+                            src="https://www.youtube.com/embed/RKX3ooDI-dE?autoplay=1&mute=0&loop=1&playlist=RKX3ooDI-dE&rel=0&modestbranding=1&playsinline=1&enablejsapi=1"
+                            title="فيديو خدمات شركة سين ياء"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="eager">
+                        </iframe>
                     </div>
                 </div>
             </div>
@@ -71,8 +97,8 @@
     </section>
 
     <!-- ==========================================================================
-                    SERVICES SECTION (MINIMALIST CLEAN CARDS IN BRAND COLORS)
-                    ========================================================================== -->
+                        SERVICES SECTION (MINIMALIST CLEAN CARDS IN BRAND COLORS)
+                        ========================================================================== -->
 
     @if (!empty($services) && count($services) > 0)
         <section class="services py-5" id="services">
@@ -128,8 +154,8 @@
 
 
     <!-- ==========================================================================
-                FEATURES / WHY CHOOSE US
-                ========================================================================== -->
+                    FEATURES / WHY CHOOSE US
+                    ========================================================================== -->
     <section class="py-5 why-us bg-white" id="features">
         <div class="container py-4">
             <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
@@ -170,8 +196,8 @@
 
 
     <!-- ==========================================================================
-                                    INTERACTIVE LIVING ROOM TOUR (HOTSPOTS SHOWCASE)
-                                    ========================================================================== -->
+                                        INTERACTIVE LIVING ROOM TOUR (HOTSPOTS SHOWCASE)
+                                        ========================================================================== -->
     <section class="py-5 interactive-tour-section position-relative overflow-hidden" id="interactive-tour">
         <div class="container py-4">
             <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
@@ -282,8 +308,8 @@
     </section>
 
     <!-- ==========================================================================
-                       INTERACTIVE TOUR SERVICE POPUP MODAL
-                       ========================================================================== -->
+                           INTERACTIVE TOUR SERVICE POPUP MODAL
+                           ========================================================================== -->
     <div class="modal fade" id="interactiveHotspotModal" tabindex="-1" aria-labelledby="interactiveModalTitle"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" style="max-width: 490px;">
@@ -345,8 +371,8 @@
     </div>
 
     <!-- ==========================================================================
-                QUOTE & BOOKING REQUEST (BOOTSTRAP FORM)
-                ========================================================================== -->
+                    QUOTE & BOOKING REQUEST (BOOTSTRAP FORM)
+                    ========================================================================== -->
     <section class="py-5 quote-section" id="quote">
         <div class="container py-4">
             <div class="row align-items-center g-5">
@@ -450,8 +476,8 @@
     </section>
 
     <!-- ==========================================================================
-                    REVIEWS (TESTIMONIALS)
-                    ========================================================================== -->
+                        REVIEWS (TESTIMONIALS)
+                        ========================================================================== -->
     <section class="py-5 bg-white reviews position-relative overflow-hidden" id="reviews">
         <div class="container py-4">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 text-center text-md-start"
@@ -548,8 +574,8 @@
     </section>
 
     <!-- ==========================================================================
-                                                                                                           FAQ SECTION (BOOTSTRAP ACCORDION)
-                                                                                                           ========================================================================== -->
+                                                                                                               FAQ SECTION (BOOTSTRAP ACCORDION)
+                                                                                                               ========================================================================== -->
     <section class="py-5 bg-brand-light faq" id="faq">
         <div class="container py-4">
             <div class="text-center mb-5" data-aos="fade-up">
@@ -602,8 +628,8 @@
     </section>
 
     <!-- ==========================================================================
-                                                                                                           BLOG & TIPS SECTION (المدونة وأحدث المقالات)
-                                                                                                           ========================================================================== -->
+                                                                                                               BLOG & TIPS SECTION (المدونة وأحدث المقالات)
+                                                                                                               ========================================================================== -->
     <section class="py-5 bg-white" id="blog">
         <div class="container py-4">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3"
@@ -737,6 +763,31 @@
             border-radius: 6px;
             background: #0c3b5e;
             opacity: 1;
+        }
+
+        /* Responsive YouTube Video in Hero Section */
+        .hero-img-box {
+            position: relative;
+            overflow: hidden;
+            padding-top: 56.25%;
+            /* 16:9 Aspect Ratio */
+            border-radius: 1.5rem;
+        }
+
+        .hero-img-box iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        @media (max-width: 767.98px) {
+            .hero-img-box {
+                padding-top: 75%;
+                /* 4:3 Aspect Ratio for smaller screens */
+            }
         }
     </style>
 @endpush
