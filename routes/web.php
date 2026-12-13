@@ -41,9 +41,14 @@ Route::get('/pages/{slug}', [FrontendPageController::class, 'show'])->name('page
 Route::get('/privacy-policy', [FrontendPageController::class, 'privacyPolicy'])->name('privacy-policy');
 
 // Landpage Route - Landing Page Only (No Dashboard)
-Route::get('/landpage', [FrontendHomeController::class, 'landpage'])
+
+Route::get('/landpage', [FrontendHomeController::class, 'land'])
     ->middleware(TrackLandingPageView::class)
     ->name('landpage');
+
+//Route::get('/land', [FrontendHomeController::class, 'land'])
+//    ->middleware(TrackLandingPageView::class)
+//    ->name('land');
 
 Route::post('/landing-analytics/click', [LandingAnalyticsClickController::class, 'store'])
     ->middleware('throttle:60,1')

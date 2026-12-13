@@ -48,4 +48,9 @@ class HomeController extends Controller
     {
         return view('frontend.pages.landpage');
     }
+
+    public function land()
+    {
+        return view('frontend.pages.land');
+    }
 }

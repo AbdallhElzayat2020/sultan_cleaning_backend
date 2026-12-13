@@ -67,14 +67,14 @@
             </li>
 
             {{--  Bookings Route  --}}
-            <li class="menu-header">الطلبات والحجوزات</li>
-            <li class="{{ request()->routeIs('admin.bookings.*') ? 'active' : '' }}">
-                <a class="nav-link d-flex justify-content-between align-items-center" href="{{ route('admin.bookings.index') }}">
-                    <div>
-                        <i class="fas fa-calendar-check"></i> <span>طلبات المعاينة</span>
-                    </div>
-                </a>
-            </li>
+{{--            <li class="menu-header">الطلبات والحجوزات</li>--}}
+{{--            <li class="{{ request()->routeIs('admin.bookings.*') ? 'active' : '' }}">--}}
+{{--                <a class="nav-link d-flex justify-content-between align-items-center" href="{{ route('admin.bookings.index') }}">--}}
+{{--                    <div>--}}
+{{--                        <i class="fas fa-calendar-check"></i> <span>طلبات المعاينة</span>--}}
+{{--                    </div>--}}
+{{--                </a>--}}
+{{--            </li>--}}
 
             {{--  Analytics Route  --}}
             <li class="menu-header">التحليلات</li>
