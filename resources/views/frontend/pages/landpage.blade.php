@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
     <!-- Google tag (gtag.js) -->
@@ -1292,6 +1293,9 @@
     <!-- Custom Main JS -->
     <script src="{{ asset('assets/frontend/js/main.js') }}?v={{ filemtime(public_path('assets/frontend/js/main.js')) }}">
     </script>
+
+    <!-- Landing page analytics: WhatsApp / call click tracking -->
+    <script src="{{ asset('js/landing-analytics.js') }}?v={{ filemtime(public_path('js/landing-analytics.js')) }}" defer></script>
 
     {{-- Local hero video: native <video> autoplay (muted) + loop, no YouTube API.
          Browsers only allow autoplay muted, so sound unmutes on first click/touch/key. --}}

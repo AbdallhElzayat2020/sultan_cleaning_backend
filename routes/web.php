@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\HomeController as AdminHomeController;
+use App\Http\Controllers\Admin\LandingAnalyticsClickController;
+use App\Http\Controllers\Admin\LandingAnalyticsController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
@@ -20,6 +22,7 @@ use App\Http\Controllers\Frontend\PageController as FrontendPageController;
 use App\Http\Controllers\Frontend\PostController as FrontendPostController;
 use App\Http\Controllers\Frontend\ServiceController as FrontendServiceController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Middleware\TrackLandingPageView;
 use Illuminate\Support\Facades\Route;
 
 // Frontend Routes
@@ -38,8 +41,15 @@ Route::get('/pages/{slug}', [FrontendPageController::class, 'show'])->name('page
 Route::get('/privacy-policy', [FrontendPageController::class, 'privacyPolicy'])->name('privacy-policy');
 
 // Landpage Route - Landing Page Only (No Dashboard)
-Route::get('/landpage', [FrontendHomeController::class, 'landpage'])->name('landpage');
-Route::get('/landing', [FrontendHomeController::class, 'landpage'])->name('landing');
+Route::get('/landpage', [FrontendHomeController::class, 'landpage'])
+    ->middleware(TrackLandingPageView::class)
+    ->name('landpage');
+
+Route::post('/landing-analytics/click', [LandingAnalyticsClickController::class, 'store'])
+    ->middleware('throttle:60,1')
+    ->name('landing-analytics.click');
+
+
 // Admin Dashboard Route
 Route::get('/dashboard', [AdminHomeController::class, 'index'])->middleware(['auth'])->name('dashboard');
 
@@ -57,6 +67,11 @@ Route::middleware('auth')->group(function () {
 
 // Admin Resource Routes
 Route::middleware(['auth'])->prefix('admin')->as('admin.')->group(function () {
+
+    // Landing Analytics Routes
+    Route::get('landing-analytics', [LandingAnalyticsController::class, 'index'])
+        ->name('landing-analytics');
+
     // Why Choose Us Section
     Route::resource('why-choose-us', WhyChooseUsController::class)->parameters([
         'why-choose-us' => 'whyChooseUs',
@@ -97,4 +112,4 @@ Route::middleware(['auth'])->prefix('admin')->as('admin.')->group(function () {
     Route::delete('profile/avatar', [AdminProfileController::class, 'destroyAvatar'])->name('profile.destroy-avatar');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

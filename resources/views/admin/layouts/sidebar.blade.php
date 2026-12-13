@@ -76,6 +76,16 @@
                 </a>
             </li>
 
+            {{--  Analytics Route  --}}
+            <li class="menu-header">التحليلات</li>
+            <li class="{{ request()->routeIs('admin.landing-analytics.*') ? 'active' : '' }}">
+                <a class="nav-link d-flex justify-content-between align-items-center" href="{{ route('admin.landing-analytics') }}">
+                    <div>
+                        <i class="fas fa-calendar-check"></i> <span> التحليلات</span>
+                    </div>
+                </a>
+            </li>
+
             {{--  Settings Route  --}}
             <li class="menu-header">النظام والإعدادات</li>
             <li class="{{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
