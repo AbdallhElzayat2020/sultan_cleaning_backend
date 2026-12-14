@@ -700,10 +700,10 @@
     </div>
 
 
-{{--    <div class="badge">--}}
-{{--        <i class="fa-solid fa-circle-check"></i>--}}
-{{--        خدمة معتمدة 100%--}}
-{{--    </div>--}}
+    <div class="badge">
+        <i class="fa-solid fa-circle-check"></i>
+       خصم 15% على أول حجز لك مع سين ياء كلين
+    </div>
     <div class="actions">
         <button type="button" class="btn btn-whatsapp js-open-whatsapp-confirm" aria-haspopup="dialog">
             <i class="fa-brands fa-whatsapp"></i>
