@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-{{--    <meta name="csrf-token" content="{{ csrf_token() }}">--}}
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     {{-- Google tag (gtag.js) — same measurement id as the current landing page --}}
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-HR055WX2EV"></script>
@@ -14,29 +14,28 @@
         function gtag() {
             dataLayer.push(arguments);
         }
-
         gtag('js', new Date());
         gtag('config', 'G-HR055WX2EV');
     </script>
 
     {{-- TikTok Pixel — same pixel id as the current landing page --}}
     <script>
-        !function (w, d, t) {
+        ! function(w, d, t) {
             w.TiktokAnalyticsObject = t;
             var ttq = w[t] = w[t] || [];
             ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias",
                 "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"
-            ], ttq.setAndDefer = function (t, e) {
-                t[e] = function () {
+            ], ttq.setAndDefer = function(t, e) {
+                t[e] = function() {
                     t.push([e].concat(Array.prototype.slice.call(arguments, 0)))
                 }
             };
             for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
-            ttq.instance = function (t) {
+            ttq.instance = function(t) {
                 for (
                     var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
                 return e
-            }, ttq.load = function (e, n) {
+            }, ttq.load = function(e, n) {
                 var r = "https://analytics.tiktok.com/i18n/pixel/events.js",
                     o = n && n.partner;
                 ttq._i = ttq._i || {}, ttq._i[e] = [], ttq._i[e]._u = r, ttq._t = ttq._t || {}, ttq._t[e] = +new Date,
@@ -99,17 +98,16 @@
 
         body {
             margin: 0;
-            min-height: 60vh;
+            min-height: 100vh;
             font-family: "Tajawal", sans-serif;
             color: var(--text);
-            /*padding-top: 40px;*/
-            background: radial-gradient(circle at top right, rgba(41, 198, 209, .28), transparent 34rem),
-            linear-gradient(160deg, #D4F2F7 0%, var(--background) 48%, #FFFFFF 100%);
+            background:
+                radial-gradient(circle at top right, rgba(41, 198, 209, .28), transparent 34rem),
+                linear-gradient(160deg, #D4F2F7 0%, var(--background) 48%, #FFFFFF 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 40px 16px 30px;
-            overflow: hidden;
+            padding: 28px 16px 96px;
         }
 
         .card {
@@ -174,13 +172,6 @@
             color: var(--secondary);
         }
 
-        .lead {
-            margin: 0 auto 8px;
-            max-width: 430px;
-            color: var(--muted);
-            font-size: 1.05rem;
-            line-height: 1.9;
-        }
 
         .features {
             display: grid;
@@ -216,26 +207,10 @@
 
 
 
-        .steps h2 {
-            font-family: "Cairo", "Tajawal", sans-serif;
-            font-size: 1rem;
-            color: var(--primary);
-            margin: 0 0 16px;
-        }
 
-        /*.step b {*/
-        /*    width: 34px;*/
-        /*    height: 34px;*/
-        /*    margin: 0 auto 8px;*/
-        /*    border-radius: 50%;*/
-        /*    background: #fff;*/
-        /*    border: 2px solid var(--secondary);*/
-        /*    color: var(--primary);*/
-        /*    display: flex;*/
-        /*    align-items: center;*/
-        /*    justify-content: center;*/
-        /*    font-family: "Cairo", sans-serif;*/
-        /*}*/
+
+
+
 
         .actions {
             display: grid;
@@ -345,14 +320,8 @@
         }
 
         @keyframes popup-in {
-            from {
-                opacity: 0;
-                transform: translateY(14px) scale(.98);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            from { opacity: 0; transform: translateY(14px) scale(.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .popup-close {
@@ -416,6 +385,275 @@
             }
         }
 
+
+        /* One viewport only: the whole card fits the available screen height */
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            height: 100dvh;
+            min-height: 0;
+            padding: 12px 16px;
+        }
+
+        .card {
+            max-height: calc(100dvh - 24px);
+            overflow: hidden;
+            padding: 24px 28px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            width: 96px;
+            height: 96px;
+            margin-bottom: 12px;
+            flex: 0 0 auto;
+        }
+
+        .logo img {
+            max-width: 78px;
+            max-height: 78px;
+        }
+
+        .badge {
+            margin-bottom: 12px;
+            padding: 6px 14px;
+        }
+
+        h1 {
+            margin-bottom: 18px;
+        }
+
+        .features {
+            margin-bottom: 16px;
+        }
+
+        .feature {
+            padding: 11px 16px;
+        }
+
+        .btn {
+            padding: 14px 20px;
+        }
+
+        .note {
+            margin-top: 12px;
+        }
+
+        /* Short screens: shrink the decorative parts, keep the buttons visible */
+        @media (max-height: 720px) {
+            .logo {
+                width: 76px;
+                height: 76px;
+                margin-bottom: 8px;
+            }
+
+            .logo img {
+                max-width: 62px;
+                max-height: 62px;
+            }
+
+            .badge {
+                margin-bottom: 8px;
+                padding: 4px 12px;
+                font-size: .85rem;
+            }
+
+            h1 {
+                font-size: 23px;
+                margin-bottom: 12px;
+            }
+
+            .features {
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+
+            .feature {
+                padding: 8px 14px;
+            }
+
+            .feature i {
+                width: 32px;
+                height: 32px;
+                flex-basis: 32px;
+            }
+
+            .actions {
+                gap: 10px;
+            }
+
+            .btn {
+                padding: 12px 18px;
+            }
+
+            .note {
+                margin-top: 10px;
+                font-size: .9rem;
+            }
+        }
+
+        @media (max-height: 600px) {
+            .badge,
+            .note {
+                display: none;
+            }
+
+            .logo {
+                width: 64px;
+                height: 64px;
+            }
+
+            .card {
+                padding: 18px 22px 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                align-items: center;
+                padding: 10px 12px;
+            }
+
+            .card {
+                max-height: calc(100dvh - 20px);
+                padding: 20px 18px 16px;
+            }
+        }
+
+        /* Mobile first: card dead-centre, top gap equals bottom gap, no scroll */
+        body {
+            display: grid;
+            place-items: center;
+        }
+
+        .card {
+            margin: 0 auto;
+        }
+
+        @media (max-width: 600px) {
+            html,
+            body {
+                height: 100%;
+                overflow: hidden;
+            }
+
+            body {
+                height: 100dvh;
+                min-height: 0;
+                padding: 12px;
+                display: grid;
+                place-items: center;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 520px;
+                max-height: calc(100dvh - 24px);
+                margin: 0 auto;
+                padding: 20px 18px 16px;
+                border-radius: 26px;
+                overflow: hidden;
+            }
+
+            .logo {
+                width: 84px;
+                height: 84px;
+                margin-bottom: 10px;
+            }
+
+            .logo img {
+                max-width: 68px;
+                max-height: 68px;
+            }
+
+            .badge {
+                margin-bottom: 10px;
+                padding: 5px 13px;
+                font-size: .88rem;
+            }
+
+            h1 {
+                font-size: 24px;
+                margin-bottom: 14px;
+            }
+
+            .features {
+                gap: 8px;
+                margin-bottom: 14px;
+            }
+
+            .feature {
+                padding: 10px 14px;
+                font-size: .96rem;
+            }
+
+            .feature i {
+                width: 34px;
+                height: 34px;
+                flex-basis: 34px;
+            }
+
+            .actions {
+                gap: 10px;
+            }
+
+            .btn {
+                padding: 13px 18px;
+                font-size: 1.02rem;
+            }
+
+            .note {
+                margin-top: 10px;
+                font-size: .9rem;
+            }
+        }
+
+        @media (max-width: 600px) and (max-height: 680px) {
+            .logo {
+                width: 68px;
+                height: 68px;
+                margin-bottom: 8px;
+            }
+
+            .logo img {
+                max-width: 55px;
+                max-height: 55px;
+            }
+
+            .badge {
+                display: none;
+            }
+
+            h1 {
+                font-size: 22px;
+                margin-bottom: 10px;
+            }
+
+            .feature {
+                padding: 8px 12px;
+                font-size: .92rem;
+            }
+
+            .feature i {
+                width: 30px;
+                height: 30px;
+                flex-basis: 30px;
+            }
+
+            .btn {
+                padding: 11px 16px;
+            }
+
+            .note {
+                display: none;
+            }
+        }
     </style>
 </head>
 
@@ -434,20 +672,13 @@
         <img src="{{ $logo }}" alt="{{ setting('site_name', 'سين ياء') }}">
     </div>
 
-    <div class="badge">
-        <i class="fa-solid fa-circle-check"></i>
-        خدمة معتمدة 100%
-    </div>
+
 
     <h1>
         مع {{ setting('site_name', 'سين ياء') }}<br>
         <span>بيتك يلمع من جديد</span>
     </h1>
 
-    <p class="lead">
-        نظافة عميقة وتعقيم شامل للفلل والشقق والمفروشات بأحدث أجهزة البخار،
-        وموعدك على وقتك.
-    </p>
 
     <div class="features">
         <div class="feature">
@@ -468,21 +699,11 @@
         </div>
     </div>
 
-    {{--    @if (setting('top_bar_text'))--}}
-    {{--        <div class="offer">--}}
-    {{--            {{ setting('top_bar_text') }}--}}
-    {{--        </div>--}}
-    {{--    @endif--}}
 
-    {{--    <div class="steps">--}}
-    {{--        <h2>طلبك بثلاث خطوات</h2>--}}
-    {{--        <div class="steps-row">--}}
-    {{--            <div class="step"><b>1</b>راسلنا واتساب</div>--}}
-    {{--            <div class="step"><b>2</b>نحدد الموعد والسعر</div>--}}
-    {{--            <div class="step"><b>3</b>نجيك وننظّف</div>--}}
-    {{--        </div>--}}
-    {{--    </div>--}}
-
+{{--    <div class="badge">--}}
+{{--        <i class="fa-solid fa-circle-check"></i>--}}
+{{--        خدمة معتمدة 100%--}}
+{{--    </div>--}}
     <div class="actions">
         <button type="button" class="btn btn-whatsapp js-open-whatsapp-confirm" aria-haspopup="dialog">
             <i class="fa-brands fa-whatsapp"></i>
@@ -522,6 +743,7 @@
                 <i class="fa-brands fa-whatsapp"></i>
                 تواصل واتساب
             </a>
+
         </div>
     </div>
 </div>
@@ -569,7 +791,7 @@
 </script>
 
 {{-- Landing page analytics: WhatsApp / call click tracking --}}
-{{--<script src="{{ asset('js/landing-analytics.js') }}?v={{ filemtime(public_path('js/landing-analytics.js')) }}" defer></script>--}}
+<script src="{{ asset('js/landing-analytics.js') }}?v={{ filemtime(public_path('js/landing-analytics.js')) }}" defer></script>
 </body>
 
 </html>
