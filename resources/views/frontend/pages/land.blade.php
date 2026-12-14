@@ -14,28 +14,29 @@
         function gtag() {
             dataLayer.push(arguments);
         }
+
         gtag('js', new Date());
         gtag('config', 'G-HR055WX2EV');
     </script>
 
     {{-- TikTok Pixel — same pixel id as the current landing page --}}
     <script>
-        ! function(w, d, t) {
+        !function (w, d, t) {
             w.TiktokAnalyticsObject = t;
             var ttq = w[t] = w[t] || [];
             ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias",
                 "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"
-            ], ttq.setAndDefer = function(t, e) {
-                t[e] = function() {
+            ], ttq.setAndDefer = function (t, e) {
+                t[e] = function () {
                     t.push([e].concat(Array.prototype.slice.call(arguments, 0)))
                 }
             };
             for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
-            ttq.instance = function(t) {
+            ttq.instance = function (t) {
                 for (
                     var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
                 return e
-            }, ttq.load = function(e, n) {
+            }, ttq.load = function (e, n) {
                 var r = "https://analytics.tiktok.com/i18n/pixel/events.js",
                     o = n && n.partner;
                 ttq._i = ttq._i || {}, ttq._i[e] = [], ttq._i[e]._u = r, ttq._t = ttq._t || {}, ttq._t[e] = +new Date,
@@ -83,10 +84,12 @@
             --primary-dark: #174E6B;
             --secondary: #29C6D1;
             --cta: #35B85A;
+            --danger: #E74C3C;
             --cta-dark: #278D43;
             --background: #EAF8FC;
             --surface: #FFFFFF;
             --soft: #F2FAFD;
+            --white: #FFFFFF;
             --border: #D8EAF1;
             --text: #243746;
             --muted: #64748B;
@@ -101,9 +104,8 @@
             min-height: 100vh;
             font-family: "Tajawal", sans-serif;
             color: var(--text);
-            background:
-                radial-gradient(circle at top right, rgba(41, 198, 209, .28), transparent 34rem),
-                linear-gradient(160deg, #D4F2F7 0%, var(--background) 48%, #FFFFFF 100%);
+            background: radial-gradient(circle at top right, rgba(41, 198, 209, .28), transparent 34rem),
+            linear-gradient(160deg, #D4F2F7 0%, var(--background) 48%, #FFFFFF 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -147,6 +149,20 @@
             gap: 8px;
             background: var(--background);
             color: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 7px 16px;
+            font-weight: 800;
+            font-size: .92rem;
+            margin-bottom: 16px;
+        }
+
+        .badge-danger {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--danger);
+            color: var(--white);
             border: 1px solid var(--border);
             border-radius: 999px;
             padding: 7px 16px;
@@ -204,12 +220,6 @@
             justify-content: center;
             font-size: 1.05rem;
         }
-
-
-
-
-
-
 
 
         .actions {
@@ -320,8 +330,14 @@
         }
 
         @keyframes popup-in {
-            from { opacity: 0; transform: translateY(14px) scale(.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .popup-close {
@@ -673,7 +689,6 @@
     </div>
 
 
-
     <h1>
         مع {{ setting('site_name', 'سين ياء') }}<br>
         <span>بيتك يلمع من جديد</span>
@@ -700,9 +715,9 @@
     </div>
 
 
-    <div class="badge">
+    <div class="badge-danger">
         <i class="fa-solid fa-circle-check"></i>
-       خصم 15% على أول حجز لك مع سين ياء كلين
+        خصم 15% على أول حجز لك مع سين ياء كلين
     </div>
     <div class="actions">
         <button type="button" class="btn btn-whatsapp js-open-whatsapp-confirm" aria-haspopup="dialog">
@@ -718,7 +733,7 @@
 
     <p class="note">
         <i class="fa-solid fa-circle-check"></i>
-         في خدمتكم على مدار الساعه، استجابة فورية وحجز مباشر.
+        في خدمتكم على مدار الساعه، استجابة فورية وحجز مباشر.
     </p>
 </main>
 
