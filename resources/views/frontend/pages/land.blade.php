@@ -109,7 +109,7 @@
             align-items: center;
             justify-content: center;
             padding: 40px 16px 30px;
-            /*overflow: hidden;*/
+            overflow: hidden;
         }
 
         .card {
@@ -175,7 +175,7 @@
         }
 
         .lead {
-            margin: 0 auto 24px;
+            margin: 0 auto 8px;
             max-width: 430px;
             color: var(--muted);
             font-size: 1.05rem;
