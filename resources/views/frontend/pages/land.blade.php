@@ -21,22 +21,22 @@
 
     {{-- TikTok Pixel — same pixel id as the current landing page --}}
     <script>
-        !function (w, d, t) {
+        ! function(w, d, t) {
             w.TiktokAnalyticsObject = t;
             var ttq = w[t] = w[t] || [];
             ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias",
                 "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"
-            ], ttq.setAndDefer = function (t, e) {
-                t[e] = function () {
+            ], ttq.setAndDefer = function(t, e) {
+                t[e] = function() {
                     t.push([e].concat(Array.prototype.slice.call(arguments, 0)))
                 }
             };
             for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
-            ttq.instance = function (t) {
+            ttq.instance = function(t) {
                 for (
                     var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
                 return e
-            }, ttq.load = function (e, n) {
+            }, ttq.load = function(e, n) {
                 var r = "https://analytics.tiktok.com/i18n/pixel/events.js",
                     o = n && n.partner;
                 ttq._i = ttq._i || {}, ttq._i[e] = [], ttq._i[e]._u = r, ttq._t = ttq._t || {}, ttq._t[e] = +new Date,
@@ -52,9 +52,11 @@
         }(window, document, 'ttq');
     </script>
 
-    <title>{{ setting('seo_landpage_title', setting('site_name', 'سين ياء') . ' | شركة خدمات النظافة والتعقيم الشامل') }}</title>
+    <title>
+        {{ setting('seo_landpage_title', setting('site_name', 'سين ياء') . ' | شركة خدمات النظافة والتعقيم الشامل') }}
+    </title>
     <meta name="description"
-          content="{{ setting('seo_landpage_description', 'شركة ' . setting('site_name', 'سين ياء') . ' - لخدمات التنظيف الشامل، تنظيف الفلل، الشقق، الكنب، السجاد، والمفروشات بالبخار بأحدث التقنيات وأعلى معايير الإتقان وبأفضل الأسعار التنافسية.') }}">
+        content="{{ setting('seo_landpage_description', 'شركة ' . setting('site_name', 'سين ياء') . ' - لخدمات التنظيف الشامل، تنظيف الفلل، الشقق، الكنب، السجاد، والمفروشات بالبخار بأحدث التقنيات وأعلى معايير الإتقان وبأفضل الأسعار التنافسية.') }}">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="{{ url('/landpage') }}">
 
@@ -63,9 +65,9 @@
     <meta property="og:site_name" content="{{ setting('site_name', 'سين ياء') }}">
     <meta property="og:url" content="{{ url('/landpage') }}">
     <meta property="og:title"
-          content="{{ setting('seo_landpage_title', setting('site_name', 'سين ياء') . ' | نظافة عميقة وتعقيم فندقي متكامل بأفضل الأسعار') }}">
+        content="{{ setting('seo_landpage_title', setting('site_name', 'سين ياء') . ' | نظافة عميقة وتعقيم فندقي متكامل بأفضل الأسعار') }}">
     <meta property="og:description"
-          content="{{ setting('seo_landpage_description', 'احجز خدمتك الآن مع شركة ' . setting('site_name', 'سين ياء') . '. تنظيف فلل وشقق ومفروشات بأحدث أجهزة البخار وأفضل مواد التعقيم الآمنة 100%.') }}">
+        content="{{ setting('seo_landpage_description', 'احجز خدمتك الآن مع شركة ' . setting('site_name', 'سين ياء') . '. تنظيف فلل وشقق ومفروشات بأحدث أجهزة البخار وأفضل مواد التعقيم الآمنة 100%.') }}">
     <meta property="og:image" content="{{ asset('assets/frontend/images/hero_final.png') }}">
 
     <link rel="icon" type="image/png" href="{{ asset('assets/frontend/images/favicon_master.png') }}">
@@ -105,7 +107,7 @@
             font-family: "Tajawal", sans-serif;
             color: var(--text);
             background: radial-gradient(circle at top right, rgba(41, 198, 209, .28), transparent 34rem),
-            linear-gradient(160deg, #D4F2F7 0%, var(--background) 48%, #FFFFFF 100%);
+                linear-gradient(160deg, #D4F2F7 0%, var(--background) 48%, #FFFFFF 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -334,6 +336,7 @@
                 opacity: 0;
                 transform: translateY(14px) scale(.98);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0) scale(1);
@@ -515,6 +518,7 @@
         }
 
         @media (max-height: 600px) {
+
             .badge,
             .note {
                 display: none;
@@ -553,6 +557,7 @@
         }
 
         @media (max-width: 600px) {
+
             html,
             body {
                 height: 100%;
@@ -674,139 +679,143 @@
 </head>
 
 <body>
-@php
-    $phone = setting('top_bar_phone', '0531109831');
-    $cleanPhone = preg_replace('/[^0-9+]/', '', $phone);
-    $whatsapp = setting('top_bar_whatsapp', '966531109831');
-    $cleanWhatsapp = preg_replace('/[^0-9]/', '', $whatsapp);
-    $logo = setting('site_logo') ? asset(setting('site_logo')) : asset('assets/frontend/images/logo_master.png');
-    $whatsappUrl = 'https://wa.me/' . $cleanWhatsapp . '?text=' . urlencode('السلام عليكم، أرغب في الاستفسار عن خدمات شركة سين ياء كلين ... كيف طريقة حجز موعد معاينة؟');
-@endphp
+    @php
+        $phone = setting('top_bar_phone', '0531109831');
+        $cleanPhone = preg_replace('/[^0-9+]/', '', $phone);
+        $whatsapp = setting('top_bar_whatsapp', '966531109831');
+        $cleanWhatsapp = preg_replace('/[^0-9]/', '', $whatsapp);
+        $logo = setting('site_logo') ? asset(setting('site_logo')) : asset('assets/frontend/images/logo_master.png');
+        $whatsappUrl =
+            'https://wa.me/' .
+            $cleanWhatsapp .
+            '?text=' .
+            urlencode('السلام عليكم، أرغب في الاستفسار عن خدمات شركة سين ياء كلين ... كيف طريقة حجز موعد معاينة؟');
+    @endphp
 
-<main class="card">
-    <div class="logo">
-        <img src="{{ $logo }}" alt="{{ setting('site_name', 'سين ياء') }}">
-    </div>
-
-
-    <h1>
-        مع {{ setting('site_name', 'سين ياء') }}<br>
-        <span>بيتك يلمع من جديد</span>
-    </h1>
-
-
-    <div class="features">
-        <div class="feature">
-            <i class="fa-regular fa-clock"></i>
-            مواعيد مرنة تناسبك
-        </div>
-        <div class="feature">
-            <i class="fa-solid fa-couch"></i>
-            غسيل الكنب والسجاد والمفروشات بالبخار
-        </div>
-        <div class="feature">
-            <i class="fa-solid fa-house-chimney-window"></i>
-            تنظيف عميق وشامل للفلل والشقق
-        </div>
-        <div class="feature">
-            <i class="fa-solid fa-hammer"></i>
-            تنظيف ما بعد التشطيب
-        </div>
-    </div>
-
-
-    <div class="badge-danger">
-        <i class="fa-solid fa-circle-check"></i>
-        خصم 15% على أول حجز لك مع سين ياء كلين
-    </div>
-    <div class="actions">
-        <button type="button" class="btn btn-whatsapp js-open-whatsapp-confirm" aria-haspopup="dialog">
-            <i class="fa-brands fa-whatsapp"></i>
-            احجز الحين على الواتساب
-        </button>
-
-        <a href="tel:{{ $cleanPhone }}" class="btn btn-call" data-analytics-position="simple_landing_call">
-            <i class="fa-solid fa-phone"></i>
-            اتصال مباشر: {{ $phone }}
-        </a>
-    </div>
-
-    <p class="note">
-        <i class="fa-solid fa-circle-check"></i>
-        في خدمتكم على مدار الساعه، استجابة فورية وحجز مباشر.
-    </p>
-</main>
-
-{{-- Booking popup: the visitor chooses WhatsApp or a phone call --}}
-<div class="popup-overlay" id="bookingPopup" role="dialog" aria-modal="true" aria-labelledby="bookingPopupTitle">
-    <div class="popup">
-        <button type="button" class="popup-close" id="closeBookingPopup" aria-label="إغلاق">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-
-        <div class="popup-icon">
-            <i class="fa-brands fa-whatsapp"></i>
+    <main class="card">
+        <div class="logo">
+            <img src="{{ $logo }}" alt="{{ setting('site_name', 'سين ياء') }}">
         </div>
 
-        <p>
-            بنحولك الحين للواتساب عشان تكمل حجزك مع فريق {{ setting('site_name', 'سين ياء') }}
-        </p>
 
+        <h1>
+            مع {{ setting('site_name', 'سين ياء') }}<br>
+            <span>بيتك يلمع من جديد</span>
+        </h1>
+
+
+        <div class="features">
+            <div class="feature">
+                <i class="fa-regular fa-clock"></i>
+                مواعيد مرنة تناسبك
+            </div>
+            <div class="feature">
+                <i class="fa-solid fa-couch"></i>
+                غسيل الكنب والسجاد والمفروشات بالبخار
+            </div>
+            <div class="feature">
+                <i class="fa-solid fa-house-chimney-window"></i>
+                تنظيف عميق وشامل للفلل والشقق
+            </div>
+            <div class="feature">
+                <i class="fa-solid fa-hammer"></i>
+                تنظيف ما بعد التشطيب
+            </div>
+        </div>
+
+
+        <div class="badge-danger">
+            <i class="fa-solid fa-circle-check"></i>
+            خصم 15% على أول حجز لك مع سين ياء كلين
+        </div>
         <div class="actions">
-            <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" class="btn btn-whatsapp"
-               data-analytics-position="whatsapp_confirm_popup_whatsapp">
+            <button type="button" class="btn btn-whatsapp js-open-whatsapp-confirm" aria-haspopup="dialog">
                 <i class="fa-brands fa-whatsapp"></i>
-                تواصل واتساب
-            </a>
+                احجز الحين على الواتساب
+            </button>
 
+            <a href="tel:{{ $cleanPhone }}" class="btn btn-call" data-analytics-position="simple_landing_call">
+                <i class="fa-solid fa-phone"></i>
+                اتصال مباشر: {{ $phone }}
+            </a>
+        </div>
+
+        <p class="note">
+            <i class="fa-solid fa-circle-check"></i>
+            في خدمتكم على مدار الساعه، استجابة فورية وحجز مباشر.
+        </p>
+    </main>
+
+    {{-- Booking popup: the visitor chooses WhatsApp or a phone call --}}
+    <div class="popup-overlay" id="bookingPopup" role="dialog" aria-modal="true" aria-labelledby="bookingPopupTitle">
+        <div class="popup">
+            <button type="button" class="popup-close" id="closeBookingPopup" aria-label="إغلاق">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="popup-icon">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+
+            <p>
+                بنحولك الحين للواتساب عشان تكمل حجزك مع فريق {{ setting('site_name', 'سين ياء') }}
+            </p>
+
+            <div class="actions">
+                <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" class="btn btn-whatsapp"
+                    data-analytics-position="whatsapp_confirm_popup_whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    تواصل واتساب
+                </a>
+
+            </div>
         </div>
     </div>
-</div>
 
-<button type="button" class="floating-whatsapp js-open-whatsapp-confirm" aria-haspopup="dialog"
+    <button type="button" class="floating-whatsapp js-open-whatsapp-confirm" aria-haspopup="dialog"
         aria-label="تواصل عبر واتساب">
-    <i class="fa-brands fa-whatsapp"></i>
-</button>
+        <i class="fa-brands fa-whatsapp"></i>
+    </button>
 
-<script>
-    // WhatsApp confirmation popup: opens from any WhatsApp button,
-    // closes with the X button, a tap outside the card, or Escape.
-    (function () {
-        var overlay = document.getElementById('bookingPopup');
-        var openBtns = document.querySelectorAll('.js-open-whatsapp-confirm');
-        var closeBtn = document.getElementById('closeBookingPopup');
-        if (!overlay || !openBtns.length || !closeBtn) return;
+    <script>
+        // WhatsApp confirmation popup: opens from any WhatsApp button,
+        // closes with the X button, a tap outside the card, or Escape.
+        (function() {
+            var overlay = document.getElementById('bookingPopup');
+            var openBtns = document.querySelectorAll('.js-open-whatsapp-confirm');
+            var closeBtn = document.getElementById('closeBookingPopup');
+            if (!overlay || !openBtns.length || !closeBtn) return;
 
-        var lastFocused = null;
+            var lastFocused = null;
 
-        function openPopup() {
-            lastFocused = document.activeElement;
-            overlay.classList.add('open');
-            document.body.style.overflow = 'hidden';
-            closeBtn.focus();
-        }
+            function openPopup() {
+                lastFocused = document.activeElement;
+                overlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                closeBtn.focus();
+            }
 
-        function closePopup() {
-            overlay.classList.remove('open');
-            document.body.style.overflow = '';
-            if (lastFocused) lastFocused.focus();
-        }
+            function closePopup() {
+                overlay.classList.remove('open');
+                document.body.style.overflow = '';
+                if (lastFocused) lastFocused.focus();
+            }
 
-        openBtns.forEach(function (btn) {
-            btn.addEventListener('click', openPopup);
-        });
-        closeBtn.addEventListener('click', closePopup);
-        overlay.addEventListener('click', function (event) {
-            if (event.target === overlay) closePopup();
-        });
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape' && overlay.classList.contains('open')) closePopup();
-        });
-    })();
-</script>
+            openBtns.forEach(function(btn) {
+                btn.addEventListener('click', openPopup);
+            });
+            closeBtn.addEventListener('click', closePopup);
+            overlay.addEventListener('click', function(event) {
+                if (event.target === overlay) closePopup();
+            });
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && overlay.classList.contains('open')) closePopup();
+            });
+        })();
+    </script>
 
-{{-- Landing page analytics: WhatsApp / call click tracking --}}
-<script src="{{ asset('js/landing-analytics.js') }}?v={{ filemtime(public_path('js/landing-analytics.js')) }}" defer></script>
+    {{-- Landing page analytics: WhatsApp / call click tracking --}}
+    {{-- <script src="{{ asset('js/landing-analytics.js') }}?v={{ filemtime(public_path('js/landing-analytics.js')) }}" defer></script> --}}
 </body>
 
 </html>
